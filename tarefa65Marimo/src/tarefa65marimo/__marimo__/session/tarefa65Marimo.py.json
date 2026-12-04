@@ -1,0 +1,210 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "setup",
+      "code_hash": "a91bcdd9dc1a0553048f963b7bc36aca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "veTo",
+      "code_hash": "f4d08fb9eb3435e638956be443e9e5e5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"perceptron\">Perceptron</h1>\n<span class=\"paragraph\">Un perceptron \u00e9 un modelo b\u00e1sico de neurona, que implementa un clasificador binario. A unha entrada x asigna un valor de saida f(x) que ser\u00e1 0 ou 1.</span>\n<marimo-tex class=\"arithmatex\">||[\ny = \\begin{cases}\n    \\ 0 &amp; \\quad \\text{si } w \\cdot x + b \\leq 0 \\\\\n    \\ 1 &amp; \\quad \\text{si } w \\cdot x + b &gt; 0 \\\\\n    \\end{cases}\n||]</marimo-tex><span class=\"paragraph\">Na p\u00e1xina da wikipedia tedes m\u00e1is informaci\u00f3n: <a href=\"https://es.wikipedia.org/wiki/Perceptr%C3%B3n\" rel=\"noopener noreferrer\" target=\"_blank\">https://es.wikipedia.org/wiki/Perceptr%C3%B3n</a></span>\n<ul>\n<li>w \u00e9 un vector que ten o mesmo n\u00famero de elementos que a entrada</li>\n<li>x \u00e9 o vector de entrada</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GraJ",
+      "code_hash": "23930699403b6c9ad8a649bb3f90e600",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"entrenamento\">Entrenamento</h1>\n<span class=\"paragraph\">Para entrenar se debe dispo\u00f1er:</span>\n<ul>\n<li>Dun conxunto de entrenamento, que consistir\u00e1 nunha lista de vectores de entrada coa sua sa\u00edda esperada (0 ou 1)</li>\n<li>A tasa de aprendizaxe, que indica a velocidade coa que cambian os pesos no proceso de aprendizaxe.</li>\n<li>Uns valores iniciais para os pesos, normalmente 0 ou valores aleaorios pequenos.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "hfEw",
+      "code_hash": "7ca7d11211eebe05994275af7183570e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TkKF",
+      "code_hash": "c7fe86302f7a038c7ba64b7f39a4d8a1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><ol>\n<li>Presentase un vector de entrada</li>\n<li>calculase a sa\u00edda usando a formula anterior </li>\n<li>Calculamos o erro saida desexada - a saida obtida</li>\n<li>Se hai erro actualizamos os pesos</li>\n</ol>\n<marimo-tex class=\"arithmatex\">||[\n\\displaystyle w_{i}(t+1)=w_{i}(t)\\;{\\boldsymbol {+}}\\;r\\cdot (d_{j}-y_{j}(t))x_{j,i}\n||]</marimo-tex><span class=\"paragraph\">Onde $<marimo-tex class=\"arithmatex\">||(w_{i}(t)||)</marimo-tex>$ \u00e9 o valor do peso actual, $<marimo-tex class=\"arithmatex\">||(r||)</marimo-tex>$ \u00e9 a tase de aprendizaxe $<marimo-tex class=\"arithmatex\">||(d_{j}||)</marimo-tex>$ \u00e9 a saida desexada $<marimo-tex class=\"arithmatex\">||(y_{j}(t)||)</marimo-tex>$ \u00e9 a sa\u00edda obtida e $<marimo-tex class=\"arithmatex\">||(x_{j,i}||)</marimo-tex>$ \u00e9 a entrada</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "VIvB",
+      "code_hash": "4e6e5194b4a07bc5a9f01fa53b6205f1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span>------------------------------------------------------------</span><marimo-json-output data-json-data='[&quot;text/plain+float:0.7999999999999999&quot;,&quot;text/plain+float:-0.2&quot;,&quot;text/plain+float:-0.1&quot;]' data-value-types='&quot;python&quot;'></marimo-json-output><marimo-json-output data-json-data='[&quot;text/plain+float:0.7999999999999999&quot;,&quot;text/plain+float:-0.2&quot;,&quot;text/plain+float:-0.1&quot;]' data-value-types='&quot;python&quot;'></marimo-json-output><marimo-json-output data-json-data='[&quot;text/plain+float:0.7999999999999999&quot;,&quot;text/plain+float:-0.2&quot;,&quot;text/plain+float:-0.1&quot;]' data-value-types='&quot;python&quot;'></marimo-json-output><marimo-json-output data-json-data='[&quot;text/plain+float:0.7999999999999999&quot;,&quot;text/plain+float:-0.2&quot;,&quot;text/plain+float:-0.1&quot;]' data-value-types='&quot;python&quot;'></marimo-json-output></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RWXq",
+      "code_hash": "e83a48beb76163ae9bc6326468535bcf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"implementacion-en-numpy\">Implementacion en numpy</h2>\n<span class=\"paragraph\">Define o vector de entrada e sa\u00edda desexada</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nYNa",
+      "code_hash": "a96a930ff367569dc3223e6c893d5356",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: column;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><span>------------------------------------------------------------</span><span>[0. 0. 0.]</span><span>[0.1 0.  0.1]</span><span>[0.2 0.  0.2]</span><span>[0.3 0.1 0.2]</span><span>------------------------------------------------------------</span><span>[0.2 0.  0.1]</span><span>[0.3 0.  0.2]</span><span>[0.4 0.  0.3]</span><span>[0.5 0.1 0.3]</span><span>------------------------------------------------------------</span><span>[0.4 0.  0.2]</span><span>[0.4 0.  0.2]</span><span>[0.4 0.  0.2]</span><span>[0.5 0.1 0.2]</span><span>------------------------------------------------------------</span><span>[0.4 0.  0.1]</span><span>[0.5 0.  0.2]</span><span>[0.5 0.  0.2]</span><span>[0.6 0.1 0.2]</span><span>------------------------------------------------------------</span><span>[0.5 0.  0.1]</span><span>[0.5 0.  0.1]</span><span>[0.5 0.  0.1]</span><span>[0.6 0.1 0.1]</span><span>------------------------------------------------------------</span><span>[5.00000000e-01 0.00000000e+00 2.77555756e-17]</span><span>[0.6 0.  0.1]</span><span>[0.6 0.  0.1]</span><span>[0.6 0.  0.1]</span><span>------------------------------------------------------------</span><span>[ 5.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[ 0.6 -0.1  0.1]</span><span>[ 0.6 -0.1  0.1]</span><span>[0.7 0.  0.1]</span><span>------------------------------------------------------------</span><span>[ 6.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[ 6.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[ 6.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[7.00000000e-01 0.00000000e+00 2.77555756e-17]</span><span>------------------------------------------------------------</span><span>[ 0.6 -0.1 -0.1]</span><span>[ 7.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[ 7.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>[ 7.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>------------------------------------------------------------</span><span>[ 0.6 -0.2 -0.1]</span><span>[ 7.00000000e-01 -2.00000000e-01  2.77555756e-17]</span><span>[ 7.00000000e-01 -2.00000000e-01  2.77555756e-17]</span><span>[ 8.00000000e-01 -1.00000000e-01  2.77555756e-17]</span><span>------------------------------------------------------------</span><span>[ 0.7 -0.2 -0.1]</span><span>[ 0.7 -0.2 -0.1]</span><span>[ 0.7 -0.2 -0.1]</span><span>[ 0.8 -0.1 -0.1]</span><span>------------------------------------------------------------</span><span>[ 0.7 -0.2 -0.2]</span><span>[ 0.8 -0.2 -0.1]</span><span>[ 0.8 -0.2 -0.1]</span><span>[ 0.8 -0.2 -0.1]</span><span>------------------------------------------------------------</span><span>[ 0.8 -0.2 -0.1]</span><span>[ 0.8 -0.2 -0.1]</span><span>[ 0.8 -0.2 -0.1]</span><span>[ 0.8 -0.2 -0.1]</span></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjbF",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "OwAb",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pvPV",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "weGX",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "eCon",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bmYV",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DIqr",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "WwlQ",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
